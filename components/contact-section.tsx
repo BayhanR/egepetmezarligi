@@ -22,11 +22,29 @@ export function ContactSection() {
     phone: "",
     message: "",
   })
+  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle")
+  const [errorMsg, setErrorMsg] = useState<string>("")
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    // Handle form submission
-    console.log("Form submitted:", formData)
+    setStatus("loading")
+    setErrorMsg("")
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      })
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}))
+        throw new Error(data?.error || "Gönderim başarısız. Lütfen tekrar deneyin.")
+      }
+      setStatus("success")
+      setFormData({ name: "", email: "", phone: "", message: "" })
+    } catch (err) {
+      setStatus("error")
+      setErrorMsg(err instanceof Error ? err.message : "Gönderim başarısız. Lütfen tekrar deneyin.")
+    }
   }
 
   return (
@@ -93,9 +111,22 @@ export function ContactSection() {
                   <Button
                     type="submit"
                     className="w-full rounded-xl py-4 sm:py-5 md:py-6 text-base sm:text-lg font-semibold tracking-wide text-[--brand-dark] bg-[--brand-primary] hover:bg-[--brand-primary-hover]"
+                    disabled={status === "loading"}
                   >
-                    <span className="text-[--brand-dark]">{t.contact.submitBtn}</span>
+                    <span className="text-[--brand-dark]">
+                      {status === "loading" ? "Gönderiliyor..." : t.contact.submitBtn}
+                    </span>
                   </Button>
+                  {status === "success" && (
+                    <p className="text-sm text-green-600 dark:text-green-400">
+                      Mesajınız alındı. En kısa sürede dönüş yapacağız.
+                    </p>
+                  )}
+                  {status === "error" && (
+                    <p className="text-sm text-red-600 dark:text-red-400">
+                      {errorMsg || "Gönderim sırasında bir sorun oluştu."}
+                    </p>
+                  )}
                 </form>
               </CardContent>
             </Card>
