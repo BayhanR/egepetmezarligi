@@ -20,14 +20,18 @@ const nunitoSans = Nunito_Sans({
 
 export const metadata: Metadata = {
   title: {
-    default: "EGE PET Hayvan Mezarlığı | Evcil Dostlarınız İçin Huzurlu Bir Veda",
+    default: "EGE PET Hayvan Mezarlığı | Evden Alım ve 7/24 Cenaze Nakil",
     template: "%s | EGE PET Hayvan Mezarlığı",
   },
-  description: "Evcil dostlarınız için doğayla iç içe, saygılı bir anı alanı. Pet mezarlığı, kremasyon ve anı bahçesi hizmetleri. İzmir'de profesyonel hayvan mezarlığı hizmeti.",
+  description:
+    "Evcil dostlarınız için doğayla iç içe, saygılı bir anı alanı. Evden alım ve soğutuculu araçla 7/24 cenaze nakil, defin ve anı bahçesi hizmetleri.",
   keywords: [
     "hayvan mezarlığı",
     "pet mezarlığı",
     "evcil hayvan mezarlığı",
+    "evden alım",
+    "evden alım cenaze nakil",
+    "7/24 cenaze nakil",
     "kremasyon",
     "anı bahçesi",
     "pet kremasyon",
@@ -53,8 +57,9 @@ export const metadata: Metadata = {
     locale: "tr_TR",
     url: "https://egepetmezarligi.com",
     siteName: "EGE PET Hayvan Mezarlığı",
-    title: "EGE PET Hayvan Mezarlığı | Evcil Dostlarınız İçin Huzurlu Bir Veda",
-    description: "Evcil dostlarınız için doğayla iç içe, saygılı bir anı alanı. Pet mezarlığı, kremasyon ve anı bahçesi hizmetleri.",
+    title: "EGE PET Hayvan Mezarlığı | Evden Alım ve 7/24 Cenaze Nakil",
+    description:
+      "Evcil dostlarınız için doğayla iç içe, saygılı bir anı alanı. Evden alım ve soğutuculu araçla 7/24 cenaze nakil, defin ve anı bahçesi hizmetleri.",
     images: [
       {
         url: "/bgimage.png",
@@ -66,8 +71,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "EGE PET Hayvan Mezarlığı | Evcil Dostlarınız İçin Huzurlu Bir Veda",
-    description: "Evcil dostlarınız için doğayla iç içe, saygılı bir anı alanı. Pet mezarlığı, kremasyon ve anı bahçesi hizmetleri.",
+    title: "EGE PET Hayvan Mezarlığı | Evden Alım ve 7/24 Cenaze Nakil",
+    description:
+      "Evcil dostlarınız için doğayla iç içe, saygılı bir anı alanı. Evden alım ve soğutuculu araçla 7/24 cenaze nakil, defin ve anı bahçesi hizmetleri.",
     images: ["/bgimage.png"],
   },
   robots: {

@@ -19,8 +19,8 @@ export async function generateStaticParams() {
 function generateLocationMetadata(location: Location): Metadata {
   const isMuğla = location.parent === "Muğla"
   const serviceType = isMuğla ? "Defin Hizmeti" : "Evcil Hayvan Mezarlığı"
-  const title = `${location.name} ${serviceType} | EGE PET - 7/24 Cenaze Nakil ve Defin Hizmeti`
-  const description = `${location.name} evcil hayvan mezarlığı hizmeti. ${location.distance} mesafedeki Kemalpaşa'daki huzurlu kabristanımızda, evcil dostlarınız için saygılı defin ve cenaze nakil hizmeti. 7/24 hizmet.`
+  const title = `${location.name} ${serviceType} | Evden Alım ve 7/24 Cenaze Nakil | EGE PET`
+  const description = `${location.name} bölgesinden evden alım ve soğutuculu araçla 7/24 cenaze nakil; Kemalpaşa'daki mezarlığımızda güvenli defin hizmeti. Mesafe: ${location.distance}.`
 
   return {
     title,
@@ -31,6 +31,7 @@ function generateLocationMetadata(location: Location): Metadata {
       `${location.name} hayvan defin`,
       `${location.name} evcil hayvan defin`,
       `${location.name} cenaze nakil`,
+      `${location.name} evden alım cenaze nakil`,
       `${location.name} pet gömü`,
       `Kemalpaşa ${location.name} hayvan mezarlığı`,
     ],
@@ -68,19 +69,15 @@ function generateLocationContent(location: Location): string {
   const parentText = location.parent ? `${location.parent} iline bağlı ` : ""
   
   return `
-${location.name} ${serviceType} arayışında olan aileler için, EGE PET Hayvan Mezarlığı olarak ${parentText}${location.name} bölgesinden ${location.distance} mesafedeki Kemalpaşa'daki huzurlu kabristanımızda hizmet veriyoruz.
+${location.name} ${serviceType} arayışındaki aileler için, ${parentText}${location.name} bölgesinden ${location.distance} mesafedeki Kemalpaşa'daki mezarlığımızda hizmet veriyoruz; şehir gürültüsünden uzak, doğayla iç içe bir alan.
 
-${location.name} bölgesinde yaşayan evcil hayvan sahipleri, sevgili dostlarını kaybettiklerinde saygılı ve huzurlu bir veda için bize ulaşabilirler. ${location.distance} uzaklıktaki tesisimiz, doğayla iç içe, şehir gürültüsünden uzak, sadece ailelere ayrılmış özel bir alandır.
+7/24 evden alım ve soğutuculu araçla cenaze nakil sağlıyoruz; adresinizden teslim alıp dostunuzu Kemalpaşa'daki anı bahçemize güvenle ulaştırıyoruz.
 
-${location.name} evcil hayvan mezarlığı hizmetimiz kapsamında, 7/24 cenaze nakil hizmeti sunuyoruz. ${location.name} bölgesinden evinizden alım yaparak, sevgili dostunuzu Kemalpaşa'daki anı bahçemize güvenle getiriyoruz. Profesyonel ekibimiz, bu zorlu süreçte yanınızda olarak size destek sağlıyor.
+Defin ve gömü süreci sakin, ailelere özel ayrılmış alanlarda gerçekleşiyor; ziyaret edilebilir, bakımlı ve saygılı bir ortam sunuyoruz.
 
-${location.name} bölgesinden gelen aileler için özel olarak hazırladığımız defin alanlarımız, her evcil dost için saygılı bir şekilde düzenlenmiştir. 2 dönümlük doğal alanımızda, her dostun anısına özel bir yer ayrılmaktadır.
+Talep eden aileler için teslim veya tören anında video/fotoğraf kaydı yapıp paylaşabiliyoruz; süreç şeffaf ve kayıt altında ilerliyor.
 
-${location.name} evcil hayvan mezarlığı hizmetimizde, sadece defin ve gömü işlemleri yapılmaktadır. Cenaze nakil sürecinden defin işlemine kadar tüm aşamalarda profesyonel destek sunuyoruz. ${location.name} bölgesinden gelen aileler, bu zorlu dönemde yalnız kalmıyor, deneyimli ekibimiz her adımda yanlarında oluyor.
-
-${location.name} bölgesindeki evcil hayvan sahipleri, 7/24 hizmet veren çağrı merkezimizden bize ulaşabilir. ${location.distance} mesafedeki tesisimize ulaşım kolaydır ve ${location.name} bölgesinden düzenli olarak cenaze nakil hizmeti vermekteyiz.
-
-${location.name} evcil hayvan mezarlığı olarak, sadece defin hizmeti sunmaktayız. Her evcil dost için özel olarak hazırlanan defin alanlarımız, doğayla uyumlu, huzurlu bir ortam sunmaktadır. ${location.name} bölgesinden gelen aileler, sevgili dostlarını bu özel alanda sonsuzluğa uğurlayabilirler.
+7/24 çağrı merkezimizden bize ulaşabilirsiniz; ${location.name} bölgesine düzenli nakil planlıyoruz ve tüm aşamalarda yanınızdayız.
   `.trim()
 }
 
@@ -90,10 +87,16 @@ function generateLocationSchema(location: Location) {
     "@type": "LocalBusiness",
     "@id": `https://egepetmezarligi.com/${location.slug}#organization`,
     name: `EGE PET Hayvan Mezarlığı - ${location.name} Hizmeti`,
-    description: `${location.name} evcil hayvan mezarlığı ve defin hizmeti. ${location.distance} mesafedeki Kemalpaşa'daki huzurlu kabristan.`,
+    description: `${location.name} evcil hayvan mezarlığı, evden alım ve cenaze nakil hizmeti. ${location.distance} mesafedeki Kemalpaşa'daki huzurlu kabristan.`,
     url: `https://egepetmezarligi.com/${location.slug}`,
     logo: "https://egepetmezarligi.com/toplogo.png",
     image: "https://egepetmezarligi.com/bgimage.png",
+    serviceType: "Evden alım cenaze nakil ve defin hizmeti",
+    availableService: [
+      "Evden alım cenaze nakil",
+      "Defin ve gömü",
+      "7/24 destek",
+    ],
     address: {
       "@type": "PostalAddress",
       addressLocality: "Kemalpaşa",

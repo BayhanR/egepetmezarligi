@@ -10,7 +10,7 @@ export const translations = {
     },
     hero: {
       title: "Sadık dostlarınıza huzurlu bir veda…",
-      subtitle: "Evcil dostlarınız için doğayla iç içe, saygılı bir anı alanı.",
+      subtitle: "Evden alım ve soğutuculu araçla 7/24 cenaze nakil, doğayla iç içe saygılı anı alanı.",
       servicesBtn: "Hizmetlerimiz",
       contactBtn: "İletişim Kurun",
       highlights: {
@@ -45,7 +45,7 @@ export const translations = {
       },
       pickup: {
         title: "Evden Alım",
-        description: "Zor zamanlarınızda yanınızdayız. Evden alım hizmeti ile size destek oluyoruz.",
+        description: "7/24 evden alım ve soğutuculu araçla güvenli cenaze nakil desteği.",
       },
       memorial: {
         title: "Anı Alanı",
@@ -61,38 +61,17 @@ export const translations = {
       subtitle: "İhtiyaçlarınıza uygun paketi seçin",
       popular: "En Popüler",
       contactBtn: "İletişime Geçin",
-      basic: {
-        name: "Temel Paket",
-        price: "2.500₺",
-        description: "Basit ve saygılı bir veda",
-        features: ["Evden alım hizmeti", "Defin ve gömü işlemi", "Standart anı taşı", "Anı sertifikası"],
-      },
-      special: {
-        name: "Özel Paket",
-        price: "4.500₺",
-        description: "Daha özel bir anma deneyimi",
-        features: [
-          "Evden alım hizmeti",
-          "Defin ve gömü işlemi",
-          "Premium anı taşı",
-          "Anı sertifikası",
-          "Anı bahçesinde özel alan",
-          "Fotoğraflı anı plaketi",
-        ],
-      },
       premium: {
         name: "Premium Paket",
-        price: "7.500₺",
-        description: "En kapsamlı hizmet",
+        price: "7.000₺",
+        description: "Açılışa özel fiyat; kapsamlı hizmet",
         features: [
           "Evden alım hizmeti",
           "Defin ve gömü işlemi",
-          "Lüks anı taşı",
           "Anı sertifikası",
-          "Anı bahçesinde özel alan",
+          "Mezar alanı",
           "Fotoğraflı anı plaketi",
-          "Özel anma töreni",
-          "Profesyonel fotoğraf çekimi",
+          "Talep halinde saygılı video/fotoğraf kaydı",
         ],
       },
     },
@@ -166,7 +145,7 @@ export const translations = {
     },
     hero: {
       title: "A peaceful farewell to your loyal companions…",
-      subtitle: "A respectful memorial space in harmony with nature for your beloved pets.",
+      subtitle: "24/7 home pickup with temperature-controlled transfer to a respectful memorial space in nature.",
       servicesBtn: "Our Services",
       contactBtn: "Contact Us",
       highlights: {
@@ -201,7 +180,7 @@ export const translations = {
       },
       pickup: {
         title: "Home Pickup",
-        description: "We are with you in difficult times. We support you with home pickup service.",
+        description: "24/7 home pickup with temperature-controlled vehicle for safe transfer.",
       },
       memorial: {
         title: "Memorial Space",
@@ -217,38 +196,17 @@ export const translations = {
       subtitle: "Choose the package that suits your needs",
       popular: "Most Popular",
       contactBtn: "Contact Us",
-      basic: {
-        name: "Basic Package",
-        price: "$85",
-        description: "Simple and respectful farewell",
-        features: ["Home pickup service", "Cremation process", "Standard memorial box", "Memorial certificate"],
-      },
-      special: {
-        name: "Special Package",
-        price: "$150",
-        description: "A more special memorial experience",
-        features: [
-          "Home pickup service",
-          "Cremation process",
-          "Premium memorial box",
-          "Memorial certificate",
-          "Special area in memorial garden",
-          "Photo memorial plaque",
-        ],
-      },
       premium: {
         name: "Premium Package",
         price: "$250",
-        description: "Most comprehensive service",
+        description: "Opening offer; comprehensive service",
         features: [
           "Home pickup service",
           "Cremation process",
-          "Luxury memorial box",
           "Memorial certificate",
-          "Special area in memorial garden",
+          "Grave plot",
           "Photo memorial plaque",
-          "Special memorial ceremony",
-          "Professional photography",
+          "Respectful video/photo recording on request",
         ],
       },
     },

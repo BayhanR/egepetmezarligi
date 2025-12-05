@@ -22,9 +22,9 @@ export default function Home() {
         <AboutSection />
         <ServicesSection />
         <LocationLinksSection />
-        <MemorialGallery />
+        {/*<MemorialGallery />*/}
         <PricingSection />
-        <TestimonialsSection />
+        {/*<TestimonialsSection />*/}
         <ContactSection />
         <Footer />
         <WhatsAppButton />
