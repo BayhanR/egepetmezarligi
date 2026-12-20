@@ -49,9 +49,9 @@ export function LocationLinksSection() {
     <section ref={ref} className="py-12 sm:py-16 md:py-20 bg-muted/30 dark:bg-transparent">
       <div className="container mx-auto px-4 sm:px-6">
         <motion.div
-          initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 30 }}
+          initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 16 }}
           animate={isInView ? { opacity: 1, y: 0 } : shouldReduceMotion ? { opacity: 1 } : {}}
-          transition={{ duration: shouldReduceMotion ? 0 : 0.7 }}
+          transition={{ duration: shouldReduceMotion ? 0 : 0.5 }}
           className="text-center mb-8 sm:mb-12"
         >
           <span className="inline-block px-3.5 py-1 rounded-full bg-[rgba(249,54,68,0.1)] text-[--brand-primary] text-xs sm:text-sm font-semibold tracking-wider uppercase mb-3">

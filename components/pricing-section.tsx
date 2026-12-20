@@ -52,14 +52,14 @@ export function PricingSection() {
       : {
           opacity: 0,
           y: 40,
-          clipPath: "inset(15% 0% 0% 0% round 1.5rem)",
+          clipPath: "inset(4% 0% 0% 0% round 1.5rem)",
         },
     visible: {
       opacity: 1,
       y: 0,
       clipPath: "inset(0% 0% 0% 0% round 1.5rem)",
       transition: {
-        duration: shouldReduceMotion ? 0 : 0.7,
+        duration: shouldReduceMotion ? 0 : 0.5,
         ease: [0.22, 1, 0.36, 1],
       },
     },
@@ -69,9 +69,9 @@ export function PricingSection() {
     <section id="pricing" ref={ref} className="py-12 sm:py-16 md:py-20 lg:py-24 bg-muted/30 dark:bg-transparent relative">
       <div className="container mx-auto px-4">
         <motion.div
-          initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 30 }}
+          initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 16 }}
           animate={isInView ? { opacity: 1, y: 0 } : shouldReduceMotion ? { opacity: 1 } : {}}
-          transition={{ duration: shouldReduceMotion ? 0 : 0.7 }}
+          transition={{ duration: shouldReduceMotion ? 0 : 0.5 }}
           className="text-center mb-8 sm:mb-12 md:mb-16"
         >
           <span className="inline-block px-4 py-1.5 rounded-full bg-[rgba(249,54,68,0.1)] text-[--brand-primary] text-xs sm:text-sm font-semibold tracking-wider uppercase mb-3">

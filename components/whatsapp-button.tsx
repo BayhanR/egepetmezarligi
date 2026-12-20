@@ -9,14 +9,11 @@ export function WhatsAppButton() {
     <motion.div
       initial={{ scale: 0 }}
       animate={{ scale: 1 }}
-      transition={{ delay: 1, type: "spring", stiffness: 200 }}
+      transition={{ delay: 0.6, type: "spring", stiffness: 200 }}
       className="fixed bottom-6 right-6 z-50"
     >
-      <motion.div
-        animate={{ scale: [1, 1.08, 1] }}
-        transition={{ duration: 2, repeat: Number.POSITIVE_INFINITY, repeatDelay: 3 }}
-      >
-        <Button size="lg" className="rounded-full w-16 h-16 bg-[#25D366] hover:bg-[#20BA5A] shadow-2xl" asChild>
+      <div>
+        <Button size="lg" className="rounded-full w-16 h-16 bg-[#25D366] hover:bg-[#20BA5A] shadow-xl shadow-[#25D366]/30 transition-transform hover:scale-105" asChild>
           <a
             href="https://wa.me/905467353162"
             target="_blank"
@@ -26,7 +23,7 @@ export function WhatsAppButton() {
             <MessageCircle className="w-8 h-8 text-white" />
           </a>
         </Button>
-      </motion.div>
+      </div>
     </motion.div>
   )
 }

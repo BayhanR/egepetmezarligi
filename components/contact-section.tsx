@@ -56,9 +56,9 @@ export function ContactSection() {
     <section id="contact" ref={ref} className="py-12 sm:py-16 md:py-20 lg:py-24 bg-muted/30 dark:bg-transparent">
       <div className="container mx-auto px-4">
         <motion.div
-          initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 30 }}
+          initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 16 }}
           animate={isInView ? { opacity: 1, y: 0 } : shouldReduceMotion ? { opacity: 1 } : {}}
-          transition={{ duration: shouldReduceMotion ? 0 : 0.7 }}
+          transition={{ duration: shouldReduceMotion ? 0 : 0.5 }}
           className="text-center mb-8 sm:mb-12"
         >
           <span className="inline-block px-3.5 py-1 rounded-full bg-[rgba(249,54,68,0.1)] text-[--brand-primary] text-xs sm:text-sm font-semibold tracking-wider uppercase mb-3">
@@ -74,9 +74,9 @@ export function ContactSection() {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-10 md:gap-12 max-w-6xl mx-auto px-2 sm:px-4">
           <motion.div
-            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 35, clipPath: "inset(12% 0% 0% 0% round 1.5rem)" }}
+            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 16, clipPath: "inset(4% 0% 0% 0% round 1.5rem)" }}
             animate={isInView ? { opacity: 1, y: 0, clipPath: "inset(0% 0% 0% 0% round 1.5rem)" } : shouldReduceMotion ? { opacity: 1 } : {}}
-            transition={{ duration: shouldReduceMotion ? 0 : 0.75, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.5, ease: [0.22, 1, 0.36, 1] }}
           >
             <Card className="border shadow-xl rounded-3xl bg-card h-full overflow-hidden">
               <CardContent className="p-5 sm:p-7 md:p-8">
@@ -149,9 +149,9 @@ export function ContactSection() {
           </motion.div>
 
           <motion.div
-            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 35, clipPath: "inset(12% 0% 0% 0% round 1.5rem)" }}
+            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 16, clipPath: "inset(4% 0% 0% 0% round 1.5rem)" }}
             animate={isInView ? { opacity: 1, y: 0, clipPath: "inset(0% 0% 0% 0% round 1.5rem)" } : shouldReduceMotion ? { opacity: 1 } : {}}
-            transition={{ duration: shouldReduceMotion ? 0 : 0.75, delay: shouldReduceMotion ? 0 : 0.15, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.5, delay: shouldReduceMotion ? 0 : 0.15, ease: [0.22, 1, 0.36, 1] }}
             className="space-y-4 sm:space-y-5 flex flex-col justify-between"
           >
             {/* Phone Card */}
@@ -210,7 +210,7 @@ export function ContactSection() {
           <motion.div
             initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0 }}
             animate={isInView ? { opacity: 1 } : shouldReduceMotion ? { opacity: 1 } : {}}
-            transition={{ duration: shouldReduceMotion ? 0 : 0.8, delay: shouldReduceMotion ? 0 : 0.3 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.5, delay: shouldReduceMotion ? 0 : 0.3 }}
             className="lg:col-span-2 mt-4"
           >
             <GoogleMapsLocator 

@@ -4,12 +4,10 @@ import { motion, useReducedMotion } from "framer-motion"
 import { Button } from "@/components/ui/button"
 import { ArrowRight, PhoneCall } from "lucide-react"
 import { useLanguage } from "@/lib/language-context"
-import { useState, useEffect } from "react"
 
 export function HeroSection() {
   const { t } = useLanguage()
   const shouldReduceMotion = useReducedMotion()
-  const [dimensions, setDimensions] = useState({ width: 1920, height: 1080 })
 
   const highlights = [
     {
@@ -28,12 +26,6 @@ export function HeroSection() {
       detail: t.hero.highlights?.supportDetail ?? "Murat Yılmaz liderliğinde profesyonel ve saygılı ekip",
     },
   ]
-
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      setDimensions({ width: window.innerWidth, height: window.innerHeight })
-    }
-  }, [])
 
   return (
     <section
@@ -68,10 +60,10 @@ export function HeroSection() {
         </motion.div>
 
         <motion.h1
-          initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 30 }}
+          initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{
-            duration: shouldReduceMotion ? 0 : 0.75,
+            duration: shouldReduceMotion ? 0 : 0.5,
             delay: shouldReduceMotion ? 0 : 0.25,
             ease: [0.22, 1, 0.36, 1],
           }}
@@ -84,7 +76,7 @@ export function HeroSection() {
           initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 25 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{
-            duration: shouldReduceMotion ? 0 : 0.7,
+            duration: shouldReduceMotion ? 0 : 0.5,
             delay: shouldReduceMotion ? 0 : 0.45,
             ease: [0.22, 1, 0.36, 1],
           }}
@@ -127,11 +119,11 @@ export function HeroSection() {
           {highlights.map((item, index) => (
             <motion.div
               key={item.label}
-              initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 35, clipPath: "inset(20% 0% 0% 0% round 1.4rem)" }}
+              initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 16, clipPath: "inset(4% 0% 0% 0% round 1.4rem)" }}
               animate={{ opacity: 1, y: 0, clipPath: "inset(0% 0% 0% 0% round 1.4rem)" }}
               transition={{
-                duration: shouldReduceMotion ? 0 : 0.7,
-                delay: shouldReduceMotion ? 0 : 0.85 + index * 0.15,
+                duration: shouldReduceMotion ? 0 : 0.5,
+                delay: shouldReduceMotion ? 0 : 0.5 + index * 0.1,
                 ease: [0.22, 1, 0.36, 1],
               }}
               className="rounded-[1.4rem] border border-white/20 bg-white/10 p-5 sm:p-6 text-left text-white/90 backdrop-blur-2xl shadow-[0_20px_50px_rgba(0,0,0,0.3)] overflow-hidden"
@@ -145,30 +137,6 @@ export function HeroSection() {
         </div>
       </div>
 
-      {/* Floating Particles (disabled on reduced motion) */}
-      {!shouldReduceMotion && (
-        <div className="absolute inset-0 pointer-events-none">
-          {[...Array(6)].map((_, i) => (
-            <motion.div
-              key={i}
-              className="absolute w-2 h-2 bg-white/25 rounded-full"
-              initial={{
-                x: Math.random() * dimensions.width,
-                y: -20,
-              }}
-              animate={{
-                y: dimensions.height + 20,
-                x: Math.random() * dimensions.width,
-              }}
-              transition={{
-                duration: 10 + Math.random() * 10,
-                repeat: Number.POSITIVE_INFINITY,
-                delay: Math.random() * 4,
-              }}
-            />
-          ))}
-        </div>
-      )}
     </section>
   )
 }

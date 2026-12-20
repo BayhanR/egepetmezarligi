@@ -59,9 +59,9 @@ export function MemorialGallery({ memorials = [] }: { memorials?: Memorial[] }) 
     <section id="gallery" ref={ref} className="py-16 md:py-24 bg-background dark:bg-transparent">
       <div className="container mx-auto px-4">
         <motion.div
-          initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 30 }}
+          initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 16 }}
           animate={isInView ? { opacity: 1, y: 0 } : shouldReduceMotion ? { opacity: 1 } : {}}
-          transition={{ duration: shouldReduceMotion ? 0 : 0.7 }}
+          transition={{ duration: shouldReduceMotion ? 0 : 0.5 }}
           className="text-center mb-12 md:mb-16"
         >
           <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-3 sm:mb-4 px-2">

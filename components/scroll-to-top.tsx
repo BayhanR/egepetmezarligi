@@ -27,15 +27,16 @@ export function ScrollToTop() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 20 }}
-          className="fixed bottom-6 left-6 z-50"
+          className="fixed bottom-[6.25rem] right-8 z-50"
         >
           <Button
-            size="lg"
+            size="icon"
             onClick={scrollToTop}
-            className="rounded-full w-14 h-14 bg-primary hover:bg-primary/90 shadow-2xl"
+            variant="outline"
+            className="rounded-full w-12 h-12 bg-background/90 text-foreground border-border shadow-lg backdrop-blur-md hover:bg-background"
             aria-label="Yukarı çık"
           >
-            <ArrowUp className="w-6 h-6" />
+            <ArrowUp className="w-5 h-5" />
           </Button>
         </motion.div>
       )}

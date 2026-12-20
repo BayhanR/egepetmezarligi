@@ -2,20 +2,11 @@
 
 import Image from "next/image"
 import Link from "next/link"
-import { motion } from "framer-motion"
 import { useLanguage } from "@/lib/language-context"
-import { useState, useEffect } from "react"
 import { locations } from "@/lib/locations"
 
 export function Footer() {
   const { t } = useLanguage()
-  const [dimensions, setDimensions] = useState({ width: 1920, height: 1080 })
-
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      setDimensions({ width: window.innerWidth, height: window.innerHeight })
-    }
-  }, [])
 
   const navLinks = [
     { label: t.nav.home, href: "/#hero" },
@@ -28,32 +19,6 @@ export function Footer() {
 
   return (
     <footer className="relative bg-[#191716] py-12 sm:py-16 overflow-hidden text-white border-t border-white/10">
-      {/* Floating particles */}
-      <div className="absolute inset-0 pointer-events-none opacity-20">
-        {[...Array(8)].map((_, i) => (
-          <motion.div
-            key={i}
-            className="absolute"
-            initial={{
-              x: Math.random() * dimensions.width,
-              y: -50,
-              opacity: 0,
-            }}
-            animate={{
-              y: dimensions.height,
-              x: Math.random() * dimensions.width,
-              opacity: 1,
-            }}
-            transition={{
-              duration: 25 + Math.random() * 15,
-              repeat: Number.POSITIVE_INFINITY,
-              delay: Math.random() * 10,
-            }}
-          >
-            <div className="w-1 h-10 rounded-full bg-white/10" />
-          </motion.div>
-        ))}
-      </div>
 
       <div className="container mx-auto px-4 sm:px-6 relative z-10">
         <div className="flex flex-col items-center text-center gap-8">
