@@ -1,6 +1,7 @@
 import type React from "react"
 import type { Metadata } from "next"
 import { Lora, Nunito_Sans } from "next/font/google"
+import Script from "next/script"
 import { Analytics } from "@vercel/analytics/next"
 import { LanguageProvider } from "@/lib/language-context"
 import { ThemeProvider } from "@/components/theme-provider"
@@ -20,29 +21,26 @@ const nunitoSans = Nunito_Sans({
 
 export const metadata: Metadata = {
   title: {
-    default: "EGE PET Hayvan Mezarlığı | Evden Alım ve 7/24 Cenaze Nakil",
-    template: "%s | EGE PET Hayvan Mezarlığı",
+    default: "Ege Pet Hayvan Mezarlığı | İzmir 7/24 Cenaze Nakil ve Defin Hizmeti",
+    template: "%s | Ege Pet Hayvan Mezarlığı",
   },
   description:
-    "Evcil dostlarınız için doğayla iç içe, saygılı bir anı alanı. Evden alım ve soğutuculu araçla 7/24 cenaze nakil, defin ve anı bahçesi hizmetleri.",
+    "Ege Pet Hayvan Mezarlığı; İzmir Kemalpaşa'daki 2 dönümlük Huzur Bahçesi'nde 7/24 evden alım, özel cenaze nakil ve saygılı ebedi defin hizmeti sunmaktadır.",
   keywords: [
-    "hayvan mezarlığı",
+    "Ege Pet Hayvan Mezarlığı",
+    "İzmir hayvan mezarlığı",
     "pet mezarlığı",
     "evcil hayvan mezarlığı",
-    "evden alım",
-    "evden alım cenaze nakil",
-    "7/24 cenaze nakil",
-    "kremasyon",
-    "anı bahçesi",
-    "pet kremasyon",
-    "hayvan defin",
+    "hayvan defin hizmeti",
     "evcil hayvan defin",
-    "İzmir hayvan mezarlığı",
+    "pet cenaze nakil",
+    "Kemalpaşa hayvan mezarlığı",
     "pet anı bahçesi",
+    "kedi köpek mezarlığı",
   ],
-  authors: [{ name: "EGE PET Hayvan Mezarlığı" }],
-  creator: "EGE PET Hayvan Mezarlığı",
-  publisher: "EGE PET Hayvan Mezarlığı",
+  authors: [{ name: "Ege Pet Hayvan Mezarlığı" }],
+  creator: "Ege Pet Hayvan Mezarlığı",
+  publisher: "Ege Pet Hayvan Mezarlığı",
   formatDetection: {
     email: false,
     address: false,
@@ -56,24 +54,24 @@ export const metadata: Metadata = {
     type: "website",
     locale: "tr_TR",
     url: "https://egepetmezarligi.com",
-    siteName: "EGE PET Hayvan Mezarlığı",
-    title: "EGE PET Hayvan Mezarlığı | Evden Alım ve 7/24 Cenaze Nakil",
+    siteName: "Ege Pet Hayvan Mezarlığı",
+    title: "Ege Pet Hayvan Mezarlığı | İzmir 7/24 Cenaze Nakil ve Defin Hizmeti",
     description:
-      "Evcil dostlarınız için doğayla iç içe, saygılı bir anı alanı. Evden alım ve soğutuculu araçla 7/24 cenaze nakil, defin ve anı bahçesi hizmetleri.",
+      "İzmir Kemalpaşa'da can dostunuz için 2 dönümlük korunaklı anı bahçesi, 7/24 evden alım, cenaze nakli ve saygılı defin hizmetleri.",
     images: [
       {
         url: "/bgimage.png",
         width: 1200,
         height: 630,
-        alt: "EGE PET Hayvan Mezarlığı - Huzurlu Anı Bahçesi",
+        alt: "Ege Pet Hayvan Mezarlığı - Kemalpaşa Huzur Bahçesi",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "EGE PET Hayvan Mezarlığı | Evden Alım ve 7/24 Cenaze Nakil",
+    title: "Ege Pet Hayvan Mezarlığı | İzmir 7/24 Cenaze Nakil ve Defin Hizmeti",
     description:
-      "Evcil dostlarınız için doğayla iç içe, saygılı bir anı alanı. Evden alım ve soğutuculu araçla 7/24 cenaze nakil, defin ve anı bahçesi hizmetleri.",
+      "Can dostunuz için saygılı bir veda. İzmir ve çevre illerden 7/24 evden alım ve Kemalpaşa Huzur Bahçesi'nde ebedi defin desteği.",
     images: ["/bgimage.png"],
   },
   robots: {
@@ -87,9 +85,15 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
-  verification: {
-    // Google Search Console verification code buraya eklenecek
-    // google: "verification-code",
+  icons: {
+    icon: [
+      { url: "/favicon.ico?v=egepet-1", sizes: "any" },
+      { url: "/icon-dark-32x32.png?v=egepet-1", type: "image/png", sizes: "32x32" },
+      { url: "/icon-light-32x32.png?v=egepet-1", type: "image/png", sizes: "32x32" },
+    ],
+    apple: [
+      { url: "/apple-icon.png?v=egepet-1", sizes: "180x180", type: "image/png" },
+    ],
   },
 }
 
@@ -101,6 +105,17 @@ export default function RootLayout({
   return (
     <html lang="tr" className="scroll-smooth" suppressHydrationWarning>
       <body className={`${lora.variable} ${nunitoSans.variable} font-sans antialiased`}>
+        {/* Google tag (gtag.js) */}
+        <Script id="google-ads" strategy="beforeInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            window.gtag = gtag;
+            gtag('js', new Date());
+            gtag('config', 'AW-17822278183');
+          `}
+        </Script>
+
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
           <LanguageProvider>{children}</LanguageProvider>
         </ThemeProvider>
