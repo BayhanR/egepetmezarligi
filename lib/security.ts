@@ -15,11 +15,15 @@ const BLOCKED_IPS = [
   // Buraya ek IP'ler eklenebilir
 ];
 
-// Rate limit ayarları
-const RATE_LIMIT = {
-  windowMs: 60000, // 1 dakika
-  maxRequests: 100, // Maksimum istek sayısı
-  apiMaxRequests: 20, // API için maksimum istek sayısı
+// Rate limit ayarları — her tür için ayrı sayaç tutulur.
+// Not: Vercel'de sayaçlar sunucu örneğinin belleğindedir; kötüye kullanıma karşı
+// ilk savunma hattıdır, kesin global sınır için Vercel Firewall kuralı gerekir.
+export type RateLimitKind = 'page' | 'api' | 'form';
+
+export const RATE_LIMITS: Record<RateLimitKind, { windowMs: number; max: number }> = {
+  page: { windowMs: 60_000, max: 120 }, // sayfa gezinmesi: dakikada 120
+  api: { windowMs: 60_000, max: 30 }, // okuma API'leri: dakikada 30
+  form: { windowMs: 10 * 60_000, max: 5 }, // form gönderimi: 10 dakikada 5
 };
 
 /**
@@ -27,16 +31,19 @@ const RATE_LIMIT = {
  */
 export function getClientIP(request: Request | { headers: Headers }): string {
   const headers = request.headers;
-  const forwardedFor = headers.get('x-forwarded-for');
+
+  // Vercel bu başlıkları kendisi yazar ve istemciden gelen değerlerin üzerine
+  // yazar; bu yüzden sahte IP ile sınır atlatılamaz.
+  const vercelIP = headers.get('x-vercel-forwarded-for');
+  if (vercelIP) return vercelIP.split(',')[0].trim();
+
   const realIP = headers.get('x-real-ip');
-  const cfConnectingIP = headers.get('cf-connecting-ip'); // Cloudflare
+  if (realIP) return realIP.trim();
 
-  if (forwardedFor) {
-    // x-forwarded-for birden fazla IP içerebilir, ilkini al
-    return forwardedFor.split(',')[0].trim();
-  }
+  const forwardedFor = headers.get('x-forwarded-for');
+  if (forwardedFor) return forwardedFor.split(',')[0].trim();
 
-  return realIP || cfConnectingIP || 'unknown';
+  return 'unknown';
 }
 
 /**
@@ -44,33 +51,32 @@ export function getClientIP(request: Request | { headers: Headers }): string {
  */
 export function checkRateLimit(
   ip: string,
-  isApiRoute: boolean = false
-): { allowed: boolean; remaining: number; resetTime: number } {
+  kind: RateLimitKind = 'page'
+): { allowed: boolean; remaining: number; resetTime: number; limit: number } {
   const now = Date.now();
-  const maxRequests = isApiRoute
-    ? RATE_LIMIT.apiMaxRequests
-    : RATE_LIMIT.maxRequests;
-  const record = rateLimitMap.get(ip);
+  const { windowMs, max: maxRequests } = RATE_LIMITS[kind];
+  const key = `${kind}:${ip}`;
+  const record = rateLimitMap.get(key);
 
-  // Eski kayıtları temizle (memory leak önleme)
+  // Süresi dolmuş kayıtları temizle (memory leak önleme)
   if (rateLimitMap.size > 10000) {
-    const cutoff = now - RATE_LIMIT.windowMs;
-    for (const [key, value] of rateLimitMap.entries()) {
-      if (value.resetTime < cutoff) {
-        rateLimitMap.delete(key);
+    for (const [k, value] of rateLimitMap.entries()) {
+      if (value.resetTime < now) {
+        rateLimitMap.delete(k);
       }
     }
   }
 
   if (!record || now > record.resetTime) {
-    rateLimitMap.set(ip, {
+    rateLimitMap.set(key, {
       count: 1,
-      resetTime: now + RATE_LIMIT.windowMs,
+      resetTime: now + windowMs,
     });
     return {
       allowed: true,
       remaining: maxRequests - 1,
-      resetTime: now + RATE_LIMIT.windowMs,
+      resetTime: now + windowMs,
+      limit: maxRequests,
     };
   }
 
@@ -78,12 +84,13 @@ export function checkRateLimit(
     logSecurityEvent('rate_limit_exceeded', {
       ip,
       count: record.count,
-      isApiRoute,
+      kind,
     });
     return {
       allowed: false,
       remaining: 0,
       resetTime: record.resetTime,
+      limit: maxRequests,
     };
   }
 
@@ -92,6 +99,7 @@ export function checkRateLimit(
     allowed: true,
     remaining: maxRequests - record.count,
     resetTime: record.resetTime,
+    limit: maxRequests,
   };
 }
 
