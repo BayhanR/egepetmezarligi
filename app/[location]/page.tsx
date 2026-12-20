@@ -22,11 +22,12 @@ export async function generateStaticParams() {
 }
 
 function generateLocationMetadata(location: Location): Metadata {
-  const title = `${location.name} Evcil Hayvan Mezarlığı | Ege Pet - 7/24 Cenaze Nakil ve Defin`
+  const title = `${location.name} Evcil Hayvan Mezarlığı | 7/24 Nakil & Defin – Ege Pet`
   const description = `${location.name} evcil hayvan mezarlığı ve 7/24 cenaze nakil hizmeti. Kemalpaşa Huzur Bahçesi'ne ${location.distance} (${location.duration}) mesafede, saygılı defin ve anı bahçesi.`
+  const url = `https://egepetmezarligi.com/${location.slug}`
 
   return {
-    title,
+    title: { absolute: title },
     description,
     keywords: [
       `${location.name} evcil hayvan mezarlığı`,
@@ -40,14 +41,14 @@ function generateLocationMetadata(location: Location): Metadata {
     openGraph: {
       title,
       description,
-      url: `https://egepetmezarligi.com/${location.slug}`,
+      url,
       siteName: "Ege Pet Hayvan Mezarlığı",
       images: [
         {
-          url: "/bgimage.png",
+          url: "/og-image.jpg",
           width: 1200,
           height: 630,
-          alt: `${location.name} Evcil Hayvan Mezarlığı`,
+          alt: `${location.name} Evcil Hayvan Mezarlığı - Ege Pet Huzur Bahçesi`,
         },
       ],
       locale: "tr_TR",
@@ -57,7 +58,7 @@ function generateLocationMetadata(location: Location): Metadata {
       card: "summary_large_image",
       title,
       description,
-      images: ["/bgimage.png"],
+      images: ["/og-image.jpg"],
     },
     alternates: {
       canonical: `/${location.slug}`,
@@ -65,47 +66,37 @@ function generateLocationMetadata(location: Location): Metadata {
   }
 }
 
+// Ana işletme kaydı (components/schema-markup.tsx) tek LocalBusiness olarak kalır;
+// bölge sayfaları ona @id ile bağlanan bir Service ve breadcrumb yayınlar.
 function generateLocationSchema(location: Location) {
+  const url = `https://egepetmezarligi.com/${location.slug}`
   return {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "@id": `https://egepetmezarligi.com/${location.slug}#organization`,
-    name: `Ege Pet Hayvan Mezarlığı - ${location.name} Hizmeti`,
-    description: `${location.name} bölgesine 7/24 cenaze nakil ve Kemalpaşa Huzur Bahçesi'nde ebedi defin hizmeti.`,
-    url: `https://egepetmezarligi.com/${location.slug}`,
-    logo: "https://egepetmezarligi.com/favicon-toplogo.png",
-    image: "https://egepetmezarligi.com/bgimage.png",
-    serviceType: "Evden alım cenaze nakil ve defin hizmeti",
-    availableService: [
-      "Evden alım cenaze nakil",
-      "Defin ve gömü",
-      "7/24 destek",
+    "@graph": [
+      {
+        "@type": "Service",
+        "@id": `${url}#service`,
+        name: `${location.name} Evcil Hayvan Cenaze Nakil ve Defin Hizmeti`,
+        serviceType: "Evcil hayvan cenaze nakil ve defin",
+        description: `${location.name} bölgesinden 7/24 evden alım ve Kemalpaşa Huzur Bahçesi'nde ebedi defin hizmeti.`,
+        url,
+        provider: { "@id": "https://egepetmezarligi.com/#organization" },
+        areaServed: {
+          "@type": location.type === "il" ? "City" : "AdministrativeArea",
+          name: location.name,
+          ...(location.parent
+            ? { containedInPlace: { "@type": "City", name: location.parent } }
+            : {}),
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Ana Sayfa", item: "https://egepetmezarligi.com/" },
+          { "@type": "ListItem", position: 2, name: `${location.name} Evcil Hayvan Mezarlığı`, item: url },
+        ],
+      },
     ],
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Kemalpaşa",
-      addressRegion: "İzmir",
-      addressCountry: "TR",
-      streetAddress: "Dereköy Mah., Kemalpaşa, İzmir",
-    },
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: "38.4250",
-      longitude: "27.3500",
-    },
-    telephone: "+90-546-735-3162",
-    email: "murat-35-10@hotmail.com",
-    priceRange: "₺₺",
-    areaServed: {
-      "@type": location.type === "il" ? "City" : "AdministrativeArea",
-      name: location.name,
-      containedIn: location.parent
-        ? {
-            "@type": "City",
-            name: location.parent,
-          }
-        : undefined,
-    },
   }
 }
 
@@ -117,6 +108,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     return {
       title: "Sayfa Bulunamadı | Ege Pet Hayvan Mezarlığı",
       description: "Aradığınız sayfa bulunamadı.",
+      robots: { index: false, follow: true },
     }
   }
 

@@ -11,11 +11,28 @@ import { Button } from "@/components/ui/button"
 import { MapPin, Clock, Phone, ShieldCheck, Truck, HeartHandshake, CheckCircle2 } from "lucide-react"
 
 export const metadata: Metadata = {
-  title: "Geniş Bölge & Şehirlerarası Evcil Hayvan Defin Hizmeti | Ege Pet Hayvan Mezarlığı",
+  title: { absolute: "Şehirlerarası Evcil Hayvan Nakil ve Defin | Ege Pet Hayvan Mezarlığı" },
   description:
     "Muğla (Bodrum, Marmaris, Fethiye, Datça), Aydın, Balıkesir, Denizli ve Uşak bölgelerinden randevulu evden alım, özel cenaze nakil ve Kemalpaşa Huzur Bahçesi'nde saygılı defin hizmeti.",
   alternates: {
     canonical: "/genis-bolge-hizmeti",
+  },
+  openGraph: {
+    type: "website",
+    locale: "tr_TR",
+    url: "https://egepetmezarligi.com/genis-bolge-hizmeti",
+    siteName: "Ege Pet Hayvan Mezarlığı",
+    title: "Şehirlerarası Evcil Hayvan Nakil ve Defin | Ege Pet",
+    description:
+      "Muğla, Aydın, Balıkesir, Denizli ve Uşak'tan randevulu evden alım, özel cenaze nakil ve Kemalpaşa Huzur Bahçesi'nde defin.",
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Ege Pet Hayvan Mezarlığı Huzur Bahçesi" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Şehirlerarası Evcil Hayvan Nakil ve Defin | Ege Pet",
+    description:
+      "Muğla, Aydın, Balıkesir, Denizli ve Uşak'tan randevulu evden alım ve Kemalpaşa'da saygılı defin.",
+    images: ["/og-image.jpg"],
   },
 }
 
@@ -28,7 +45,7 @@ export default function GenisBolgeHizmetiPage() {
       <div className="relative py-16 sm:py-24 bg-[#191716] text-white overflow-hidden">
         <div className="absolute inset-0 opacity-25">
           <Image
-            src="/bgimage.png"
+            src="/hero-bg.jpg"
             alt="Ege Pet Hayvan Mezarlığı Arka Plan"
             fill
             className="object-cover"

@@ -5,6 +5,7 @@ import Script from "next/script"
 import { Analytics } from "@vercel/analytics/next"
 import { LanguageProvider } from "@/lib/language-context"
 import { ThemeProvider } from "@/components/theme-provider"
+import { SchemaMarkup } from "@/components/schema-markup"
 import "./globals.css"
 
 const lora = Lora({
@@ -60,7 +61,7 @@ export const metadata: Metadata = {
       "İzmir Kemalpaşa'da can dostunuz için 2 dönümlük korunaklı anı bahçesi, 7/24 evden alım, cenaze nakli ve saygılı defin hizmetleri.",
     images: [
       {
-        url: "/bgimage.png",
+        url: "/og-image.jpg",
         width: 1200,
         height: 630,
         alt: "Ege Pet Hayvan Mezarlığı - Kemalpaşa Huzur Bahçesi",
@@ -72,7 +73,7 @@ export const metadata: Metadata = {
     title: "Ege Pet Hayvan Mezarlığı | İzmir 7/24 Cenaze Nakil ve Defin Hizmeti",
     description:
       "Can dostunuz için saygılı bir veda. İzmir ve çevre illerden 7/24 evden alım ve Kemalpaşa Huzur Bahçesi'nde ebedi defin desteği.",
-    images: ["/bgimage.png"],
+    images: ["/og-image.jpg"],
   },
   robots: {
     index: true,
@@ -106,7 +107,12 @@ export default function RootLayout({
     <html lang="tr" className="scroll-smooth" suppressHydrationWarning>
       <body className={`${lora.variable} ${nunitoSans.variable} font-sans antialiased`}>
         {/* Google tag (gtag.js) */}
-        <Script id="google-ads" strategy="beforeInteractive">
+        <Script
+          id="google-ads-loader"
+          src="https://www.googletagmanager.com/gtag/js?id=AW-17822278183"
+          strategy="afterInteractive"
+        />
+        <Script id="google-ads" strategy="afterInteractive">
           {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
@@ -116,6 +122,7 @@ export default function RootLayout({
           `}
         </Script>
 
+        <SchemaMarkup />
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
           <LanguageProvider>{children}</LanguageProvider>
         </ThemeProvider>

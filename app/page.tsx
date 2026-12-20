@@ -8,7 +8,6 @@ import { Footer } from "@/components/footer"
 import { Navigation } from "@/components/navigation"
 import { WhatsAppButton } from "@/components/whatsapp-button"
 import { ScrollToTop } from "@/components/scroll-to-top"
-import { SchemaMarkup } from "@/components/schema-markup"
 import { LocationLinksSection } from "@/components/location-links-section"
 import { getMemorials } from "@/lib/api"
 
@@ -17,7 +16,6 @@ export default async function Home() {
 
   return (
     <>
-      <SchemaMarkup />
       <main className="min-h-screen bg-[var(--brand-warm)] dark:bg-transparent">
         <Navigation />
         <HeroSection />
