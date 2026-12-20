@@ -10,7 +10,6 @@ import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Phone, Mail, MapPin, Send, CheckCircle2 } from "lucide-react"
 import { useLanguage } from "@/lib/language-context"
-import { GoogleMapsLocator } from "@/components/google-maps-locator"
 
 export function ContactSection() {
   const ref = useRef(null)
@@ -61,10 +60,10 @@ export function ContactSection() {
           transition={{ duration: shouldReduceMotion ? 0 : 0.5 }}
           className="text-center mb-8 sm:mb-12"
         >
-          <span className="inline-block px-3.5 py-1 rounded-full bg-[rgba(249,54,68,0.1)] text-[--brand-primary] text-xs sm:text-sm font-semibold tracking-wider uppercase mb-3">
+          <span className="inline-block px-3.5 py-1 rounded-full bg-[rgba(168,50,72,0.08)] text-(--brand-primary) text-xs font-semibold tracking-[0.16em] uppercase mb-3">
             7/24 Kesintisiz Destek
           </span>
-          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-3 sm:mb-4 px-2">
+          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-foreground mb-3 sm:mb-4 px-2">
             {t.contact.title}
           </h2>
           <p className="text-base sm:text-lg md:text-xl text-foreground/70 max-w-2xl mx-auto px-4">
@@ -133,7 +132,7 @@ export function ContactSection() {
                     </div>
                     <Button
                       type="submit"
-                      className="w-full rounded-xl py-5 sm:py-6 text-base font-semibold text-white bg-[--brand-primary] hover:bg-[--brand-primary-hover]"
+                      className="w-full rounded-xl py-5 sm:py-6 text-base font-semibold text-white bg-(--brand-primary) hover:bg-(--brand-primary-hover)"
                       disabled={loading}
                     >
                       <Send className="w-4 h-4 mr-2" />
@@ -155,14 +154,14 @@ export function ContactSection() {
             className="space-y-4 sm:space-y-5 flex flex-col justify-between"
           >
             {/* Phone Card */}
-            <Card className="border shadow-md rounded-2xl bg-card hover:border-[--brand-primary]/40 transition-colors">
+            <Card className="border shadow-md rounded-2xl bg-card hover:border-(--brand-primary)/40 transition-colors">
               <CardContent className="p-5">
                 <a href="tel:+905467353162" className="flex items-start gap-4 group">
-                  <div className="w-12 h-12 rounded-2xl bg-[rgba(249,54,68,0.12)] flex items-center justify-center flex-shrink-0 group-hover:bg-[rgba(249,54,68,0.2)] transition-colors">
-                    <Phone className="w-6 h-6 text-[--brand-primary]" />
+                  <div className="w-12 h-12 rounded-2xl bg-[rgba(168,50,72,0.12)] flex items-center justify-center flex-shrink-0 group-hover:bg-[rgba(168,50,72,0.2)] transition-colors">
+                    <Phone className="w-6 h-6 text-(--brand-primary)" />
                   </div>
                   <div>
-                    <h4 className="font-serif text-lg font-bold text-foreground mb-1 group-hover:text-[--brand-primary] transition-colors">
+                    <h4 className="font-serif text-lg font-bold text-foreground mb-1 group-hover:text-(--brand-primary) transition-colors">
                       {t.contact.phone.title}
                     </h4>
                     <p className="text-base font-semibold text-foreground">{t.contact.phone.number}</p>
@@ -173,14 +172,14 @@ export function ContactSection() {
             </Card>
 
             {/* Email Card */}
-            <Card className="border shadow-md rounded-2xl bg-card hover:border-[--brand-primary]/40 transition-colors">
+            <Card className="border shadow-md rounded-2xl bg-card hover:border-(--brand-primary)/40 transition-colors">
               <CardContent className="p-5">
                 <a href="mailto:murat-35-10@hotmail.com" className="flex items-start gap-4 group">
-                  <div className="w-12 h-12 rounded-2xl bg-[rgba(249,54,68,0.12)] flex items-center justify-center flex-shrink-0 group-hover:bg-[rgba(249,54,68,0.2)] transition-colors">
-                    <Mail className="w-6 h-6 text-[--brand-primary]" />
+                  <div className="w-12 h-12 rounded-2xl bg-[rgba(168,50,72,0.12)] flex items-center justify-center flex-shrink-0 group-hover:bg-[rgba(168,50,72,0.2)] transition-colors">
+                    <Mail className="w-6 h-6 text-(--brand-primary)" />
                   </div>
                   <div>
-                    <h4 className="font-serif text-lg font-bold text-foreground mb-1 group-hover:text-[--brand-primary] transition-colors">
+                    <h4 className="font-serif text-lg font-bold text-foreground mb-1 group-hover:text-(--brand-primary) transition-colors">
                       {t.contact.email.title}
                     </h4>
                     <p className="text-sm sm:text-base font-medium text-foreground">{t.contact.email.info}</p>
@@ -194,8 +193,8 @@ export function ContactSection() {
             <Card className="border shadow-md rounded-2xl bg-card">
               <CardContent className="p-5">
                 <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-2xl bg-[rgba(249,54,68,0.12)] flex items-center justify-center flex-shrink-0">
-                    <MapPin className="w-6 h-6 text-[--brand-primary]" />
+                  <div className="w-12 h-12 rounded-2xl bg-[rgba(168,50,72,0.12)] flex items-center justify-center flex-shrink-0">
+                    <MapPin className="w-6 h-6 text-(--brand-primary)" />
                   </div>
                   <div>
                     <h4 className="font-serif text-lg font-bold text-foreground mb-1">{t.contact.address.title}</h4>
@@ -213,18 +212,30 @@ export function ContactSection() {
             transition={{ duration: shouldReduceMotion ? 0 : 0.5, delay: shouldReduceMotion ? 0 : 0.3 }}
             className="lg:col-span-2 mt-4"
           >
-            <GoogleMapsLocator 
-              height="380px"
-              locations={[
-                {
-                  title: "Ege Pet Hayvan Mezarlığı",
-                  address1: "Dereköy Kemalpaşa İzmir",
-                  address2: "Kemalpaşa, İzmir, Türkiye",
-                  coords: { lat: 38.3423087, lng: 27.4372834 },
-                  placeId: "ChIJLeh-5u5vuRQR0-0LLcSB3wg"
-                }
-              ]}
-            />
+            <div className="overflow-hidden rounded-2xl border border-border bg-card">
+              <iframe
+                title="Ege Pet Hayvan Mezarlığı konumu - Dereköy, Kemalpaşa, İzmir"
+                src="https://www.google.com/maps?q=38.3423087,27.4372834&z=15&hl=tr&output=embed"
+                className="block w-full h-[340px] sm:h-[380px] border-0"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
+              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 px-5 py-4 border-t border-border">
+                <div>
+                  <p className="font-serif font-semibold text-foreground">Ege Pet Hayvan Mezarlığı</p>
+                  <p className="text-sm text-muted-foreground">Dereköy, Kemalpaşa, İzmir</p>
+                </div>
+                <a
+                  href="https://www.google.com/maps/dir/?api=1&destination=38.3423087,27.4372834&destination_place_id=ChIJLeh-5u5vuRQR0-0LLcSB3wg"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-(--brand-primary) hover:text-(--brand-primary-hover)"
+                >
+                  {t.footer.directions} →
+                </a>
+              </div>
+            </div>
           </motion.div>
         </div>
       </div>

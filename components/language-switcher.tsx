@@ -52,7 +52,7 @@ export function LanguageSwitcher() {
                   }}
                   className={`w-full px-3 py-2.5 text-left transition-colors flex items-center gap-2.5 text-sm ${
                     language === lang.code
-                      ? "bg-[rgba(249,54,68,0.18)] text-[--brand-primary] font-semibold"
+                      ? "bg-[rgba(168,50,72,0.18)] text-(--brand-primary) font-semibold"
                       : "text-white/80 hover:bg-white/10"
                   }`}
                 >

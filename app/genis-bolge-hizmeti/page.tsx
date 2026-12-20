@@ -36,7 +36,7 @@ export default function GenisBolgeHizmetiPage() {
           />
         </div>
         <div className="container mx-auto px-4 relative z-10 text-center max-w-4xl">
-          <span className="inline-block px-4 py-1.5 rounded-full bg-[rgba(249,54,68,0.2)] text-[--brand-primary] text-xs sm:text-sm font-semibold tracking-wider uppercase mb-4">
+          <span className="inline-block px-4 py-1.5 rounded-full bg-white/10 border border-white/15 text-[#f0b4bd] text-xs font-semibold tracking-[0.16em] uppercase mb-4">
             Ege Bölgesi Geneli Özel Nakil
           </span>
           <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold mb-4 leading-tight">
@@ -46,7 +46,7 @@ export default function GenisBolgeHizmetiPage() {
             Kemalpaşa'daki 2 dönümlük Huzur Bahçesi tesisimize 100 km ve üzeri mesafede bulunan Muğla, Aydın, Balıkesir, Denizli ve Uşak illerimizden önceden randevulu özel donanımlı araçlarımızla evden alım ve saygılı defin hizmeti sunuyoruz.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
-            <Button size="lg" className="bg-[--brand-primary] text-white hover:bg-[--brand-primary-hover] font-semibold" asChild>
+            <Button size="lg" className="bg-(--brand-primary) text-white hover:bg-(--brand-primary-hover) font-semibold" asChild>
               <a href="tel:+905467353162">
                 <Phone className="w-4 h-4 mr-2" />
                 Hemen Bilgi Alın: 0546 735 31 62
@@ -75,7 +75,7 @@ export default function GenisBolgeHizmetiPage() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
           <Card className="border rounded-2xl shadow-sm bg-card">
             <CardHeader className="pb-3">
-              <div className="w-12 h-12 rounded-xl bg-[rgba(249,54,68,0.1)] flex items-center justify-center text-[--brand-primary] mb-3">
+              <div className="w-12 h-12 rounded-xl bg-[rgba(168,50,72,0.1)] flex items-center justify-center text-(--brand-primary) mb-3">
                 <Truck className="w-6 h-6" />
               </div>
               <CardTitle className="text-lg font-serif">1. Özel Araç Tahsisi</CardTitle>
@@ -87,7 +87,7 @@ export default function GenisBolgeHizmetiPage() {
 
           <Card className="border rounded-2xl shadow-sm bg-card">
             <CardHeader className="pb-3">
-              <div className="w-12 h-12 rounded-xl bg-[rgba(249,54,68,0.1)] flex items-center justify-center text-[--brand-primary] mb-3">
+              <div className="w-12 h-12 rounded-xl bg-[rgba(168,50,72,0.1)] flex items-center justify-center text-(--brand-primary) mb-3">
                 <ShieldCheck className="w-6 h-6" />
               </div>
               <CardTitle className="text-lg font-serif">2. Güvenli & Saygılı Nakil</CardTitle>
@@ -99,7 +99,7 @@ export default function GenisBolgeHizmetiPage() {
 
           <Card className="border rounded-2xl shadow-sm bg-card">
             <CardHeader className="pb-3">
-              <div className="w-12 h-12 rounded-xl bg-[rgba(249,54,68,0.1)] flex items-center justify-center text-[--brand-primary] mb-3">
+              <div className="w-12 h-12 rounded-xl bg-[rgba(168,50,72,0.1)] flex items-center justify-center text-(--brand-primary) mb-3">
                 <HeartHandshake className="w-6 h-6" />
               </div>
               <CardTitle className="text-lg font-serif">3. Defin ve Canlı Paylaşım</CardTitle>
@@ -113,7 +113,7 @@ export default function GenisBolgeHizmetiPage() {
         {/* Regions Table */}
         <div className="bg-card border rounded-3xl p-6 sm:p-8 shadow-sm">
           <h3 className="font-serif text-xl sm:text-2xl font-bold mb-6 text-foreground flex items-center gap-2">
-            <MapPin className="text-[--brand-primary] w-6 h-6" />
+            <MapPin className="text-(--brand-primary) w-6 h-6" />
             Önceden Randevulu Hizmet Verilen Şehir ve Bölgeler
           </h3>
 
@@ -121,7 +121,7 @@ export default function GenisBolgeHizmetiPage() {
             {distantRegions.map((region) => (
               <div
                 key={region.name}
-                className="border border-border/80 rounded-2xl p-4 bg-background/50 hover:border-[--brand-primary]/50 transition-colors"
+                className="border border-border/80 rounded-2xl p-4 bg-background/50 hover:border-(--brand-primary)/50 transition-colors"
               >
                 <div className="flex justify-between items-start mb-2">
                   <h4 className="font-serif font-bold text-base text-foreground">{region.name}</h4>
@@ -130,11 +130,11 @@ export default function GenisBolgeHizmetiPage() {
                   </span>
                 </div>
                 <div className="flex items-center gap-2 text-xs text-muted-foreground mb-1">
-                  <MapPin className="w-3.5 h-3.5 text-[--brand-primary]" />
+                  <MapPin className="w-3.5 h-3.5 text-(--brand-primary)" />
                   <span>Kemalpaşa'ya Mesafe: <strong>{region.distance}</strong></span>
                 </div>
                 <div className="flex items-center gap-2 text-xs text-muted-foreground mb-2">
-                  <Clock className="w-3.5 h-3.5 text-[--brand-primary]" />
+                  <Clock className="w-3.5 h-3.5 text-(--brand-primary)" />
                   <span>Ort. Ulaşım Süresi: <strong>{region.estDuration}</strong></span>
                 </div>
                 <p className="text-xs text-foreground/75 border-t pt-2 mt-2 leading-relaxed">
@@ -144,9 +144,9 @@ export default function GenisBolgeHizmetiPage() {
             ))}
           </div>
 
-          <div className="mt-8 p-4 sm:p-6 rounded-2xl bg-[rgba(249,54,68,0.06)] border border-[rgba(249,54,68,0.2)] text-sm text-foreground/80 leading-relaxed">
+          <div className="mt-8 p-4 sm:p-6 rounded-2xl bg-[rgba(168,50,72,0.06)] border border-[rgba(168,50,72,0.2)] text-sm text-foreground/80 leading-relaxed">
             <p className="font-semibold text-foreground mb-1 flex items-center gap-1.5">
-              <CheckCircle2 className="w-4 h-4 text-[--brand-primary]" />
+              <CheckCircle2 className="w-4 h-4 text-(--brand-primary)" />
               Geniş Bölge Ücretlendirme ve Randevu Bilgisi:
             </p>
             100 km üzeri mesafelerde sabit defin paket ücretlerimize ek olarak kilometre ve yol gideri bazında şeffaf bir transfer bedeli hesaplanmaktadır. Detaylı süre ve araç müsaitliği için lütfen doğrudan Murat Yılmaz (+90 546 735 31 62) ile iletişime geçiniz.
@@ -155,7 +155,7 @@ export default function GenisBolgeHizmetiPage() {
 
         {/* Back Link */}
         <div className="text-center mt-10">
-          <Button variant="link" asChild className="text-[--brand-primary]">
+          <Button variant="link" asChild className="text-(--brand-primary)">
             <Link href="/">← Ana Sayfaya ve Yakın Bölge Hizmetlerimize Dön</Link>
           </Button>
         </div>

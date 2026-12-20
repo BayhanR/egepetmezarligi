@@ -145,7 +145,7 @@ export function GoogleMapsLocator({
           --gmpx-color-surface: #fff;
           --gmpx-color-on-surface: #212121;
           --gmpx-color-on-surface-variant: #757575;
-          --gmpx-color-primary: #f93644;
+          --gmpx-color-primary: #a83248;
           --gmpx-color-outline: #e0e0e0;
           --gmpx-fixed-panel-width-row-layout: 28.5em;
           --gmpx-fixed-panel-height-column-layout: 65%;

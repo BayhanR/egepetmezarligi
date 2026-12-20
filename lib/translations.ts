@@ -7,6 +7,7 @@ export const translations = {
       gallery: "Anı Galerisi",
       pricing: "Paketler",
       contact: "İletişim",
+      call: "7/24 Ara",
     },
     hero: {
       title: "Sadık dostlarınıza huzurlu bir veda…",
@@ -51,11 +52,13 @@ export const translations = {
     gallery: {
       title: "Anı Galerisi",
       subtitle: "Sevgili dostlarımızın anılarını onurlandırıyoruz",
+      showAll: "Tüm anıları gör",
+      showLess: "Daha az göster",
     },
     pricing: {
       title: "Paketler",
       subtitle: "İhtiyaçlarınıza uygun defin paketini seçin",
-      popular: "En Popüler",
+      popular: "En Çok Tercih Edilen",
       callBtn: "Fiyat İçin Ara",
       basic: {
         name: "Temel Paket",
@@ -149,6 +152,10 @@ export const translations = {
       quote: "Sevgi hiç bitmez, sadece şekil değiştirir",
       rights: "Tüm hakları saklıdır.",
       developedBy: "Geliştiren",
+      ctaTitle: "Her an yanınızdayız",
+      ctaText: "Zor anlarınızda 7/24 ulaşabilirsiniz; evden alımdan vedaya kadar her adımda yanınızdayız.",
+      ctaCall: "7/24 Ara",
+      directions: "Yol tarifi al",
     },
   },
   en: {
@@ -159,6 +166,7 @@ export const translations = {
       gallery: "Memorial Gallery",
       pricing: "Packages",
       contact: "Contact",
+      call: "Call 24/7",
     },
     hero: {
       title: "A peaceful farewell to your loyal companions…",
@@ -203,6 +211,8 @@ export const translations = {
     gallery: {
       title: "Memorial Gallery",
       subtitle: "Honoring the cherished memories of beloved companions",
+      showAll: "See all memories",
+      showLess: "Show less",
     },
     pricing: {
       title: "Packages",
@@ -301,6 +311,10 @@ export const translations = {
       quote: "Love never ends, it only changes form",
       rights: "All rights reserved.",
       developedBy: "Developed by",
+      ctaTitle: "We are here for you, always",
+      ctaText: "Reach us 24/7 in difficult moments; we stand by you at every step, from pickup to farewell.",
+      ctaCall: "Call 24/7",
+      directions: "Get directions",
     },
   },
 } as const

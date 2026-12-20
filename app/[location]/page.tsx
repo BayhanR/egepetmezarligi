@@ -145,7 +145,7 @@ export default async function LocationPage({ params }: PageProps) {
         {/* Hero Section */}
         <section className="relative py-16 sm:py-24 bg-[#191716] text-white overflow-hidden">
           <div className="container mx-auto px-4 sm:px-6 relative z-10 max-w-4xl text-center">
-            <span className="inline-block px-4 py-1.5 rounded-full bg-[rgba(249,54,68,0.2)] text-[--brand-primary] text-xs sm:text-sm font-semibold tracking-wider uppercase mb-4">
+            <span className="inline-block px-4 py-1.5 rounded-full bg-white/10 border border-white/15 text-[#f0b4bd] text-xs font-semibold tracking-[0.16em] uppercase mb-4">
               7/24 Kesintisiz Cenaze Nakil & Defin
             </span>
             <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold mb-4 leading-tight">
@@ -155,7 +155,7 @@ export default async function LocationPage({ params }: PageProps) {
               {location.name} bölgesindeki evinizden veya veteriner kliniğinizden 7/24 evden alım yaparak, Kemalpaşa Huzur Bahçesi'ndeki huzurlu kabristanımızda ebedi istirahatini sağlıyoruz.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
-              <Button size="lg" className="bg-[--brand-primary] text-white hover:bg-[--brand-primary-hover] font-semibold" asChild>
+              <Button size="lg" className="bg-(--brand-primary) text-white hover:bg-(--brand-primary-hover) font-semibold" asChild>
                 <a href="tel:+905467353162">
                   <Phone className="w-4 h-4 mr-2" />
                   0546 735 31 62 (7/24 Ara)
@@ -176,7 +176,7 @@ export default async function LocationPage({ params }: PageProps) {
             <Card className="border rounded-2xl shadow-sm bg-card">
               <CardContent className="p-6">
                 <div className="flex items-center gap-3 mb-2">
-                  <div className="w-10 h-10 rounded-xl bg-[rgba(249,54,68,0.1)] flex items-center justify-center text-[--brand-primary]">
+                  <div className="w-10 h-10 rounded-xl bg-[rgba(168,50,72,0.1)] flex items-center justify-center text-(--brand-primary)">
                     <MapPin className="w-5 h-5" />
                   </div>
                   <div>
@@ -193,7 +193,7 @@ export default async function LocationPage({ params }: PageProps) {
             <Card className="border rounded-2xl shadow-sm bg-card">
               <CardContent className="p-6">
                 <div className="flex items-center gap-3 mb-2">
-                  <div className="w-10 h-10 rounded-xl bg-[rgba(249,54,68,0.1)] flex items-center justify-center text-[--brand-primary]">
+                  <div className="w-10 h-10 rounded-xl bg-[rgba(168,50,72,0.1)] flex items-center justify-center text-(--brand-primary)">
                     <Clock className="w-5 h-5" />
                   </div>
                   <div>
@@ -210,7 +210,7 @@ export default async function LocationPage({ params }: PageProps) {
             <Card className="border rounded-2xl shadow-sm bg-card">
               <CardContent className="p-6">
                 <div className="flex items-center gap-3 mb-2">
-                  <div className="w-10 h-10 rounded-xl bg-[rgba(249,54,68,0.1)] flex items-center justify-center text-[--brand-primary]">
+                  <div className="w-10 h-10 rounded-xl bg-[rgba(168,50,72,0.1)] flex items-center justify-center text-(--brand-primary)">
                     <Navigation2 className="w-5 h-5" />
                   </div>
                   <div>
@@ -231,7 +231,7 @@ export default async function LocationPage({ params }: PageProps) {
               {location.name} Bölgesinde Evcil Hayvan Defin Süreci
             </h2>
             <div className="text-foreground/80 leading-relaxed space-y-4 text-base">
-              <p className="p-4 rounded-xl bg-[rgba(249,54,68,0.04)] border border-[rgba(249,54,68,0.15)] font-medium text-foreground">
+              <p className="p-4 rounded-xl bg-[rgba(168,50,72,0.04)] border border-[rgba(168,50,72,0.15)] font-medium text-foreground">
                 📍 <strong>{location.name} Özel Bilgilendirme:</strong> {location.localContext}
               </p>
               <p>
@@ -249,7 +249,7 @@ export default async function LocationPage({ params }: PageProps) {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="p-4 rounded-2xl border bg-background/50">
                   <div className="flex items-center gap-2 text-foreground font-semibold mb-2">
-                    <CheckCircle className="w-4 h-4 text-[--brand-primary]" />
+                    <CheckCircle className="w-4 h-4 text-(--brand-primary)" />
                     <span>7/24 Evden Alım & Güvenli Nakil</span>
                   </div>
                   <p className="text-xs text-muted-foreground">
@@ -258,7 +258,7 @@ export default async function LocationPage({ params }: PageProps) {
                 </div>
                 <div className="p-4 rounded-2xl border bg-background/50">
                   <div className="flex items-center gap-2 text-foreground font-semibold mb-2">
-                    <ShieldCheck className="w-4 h-4 text-[--brand-primary]" />
+                    <ShieldCheck className="w-4 h-4 text-(--brand-primary)" />
                     <span>Saygılı Defin & Anı Bahçesi Tahsisi</span>
                   </div>
                   <p className="text-xs text-muted-foreground">

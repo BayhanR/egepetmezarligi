@@ -20,7 +20,7 @@ export function AboutSection() {
             animate={isInView ? { opacity: 1, y: 0, clipPath: "inset(0% 0% 0% 0% round 1.5rem)" } : shouldReduceMotion ? { opacity: 1 } : {}}
             transition={{ duration: shouldReduceMotion ? 0 : 0.5, ease: [0.22, 1, 0.36, 1] }}
           >
-            <div className="relative rounded-[1.5rem] overflow-hidden shadow-xl border border-[--brand-gray] dark:border-border">
+            <div className="relative rounded-[1.5rem] overflow-hidden shadow-xl border border-(--brand-gray) dark:border-border">
               <img
                 src="/peaceful-pet-memorial-garden-with-flowers-and-tree.jpg"
                 alt="Ege Pet Hayvan Mezarlığı - Kemalpaşa Huzur Bahçesi doğal anı alanı"
@@ -35,10 +35,10 @@ export function AboutSection() {
             animate={isInView ? { opacity: 1, y: 0 } : shouldReduceMotion ? { opacity: 1 } : {}}
             transition={{ duration: shouldReduceMotion ? 0 : 0.5, delay: shouldReduceMotion ? 0 : 0.2, ease: [0.22, 1, 0.36, 1] }}
           >
-            <span className="inline-block px-3.5 py-1 rounded-full bg-[rgba(249,54,68,0.1)] text-[--brand-primary] text-xs sm:text-sm font-semibold tracking-wider uppercase mb-3">
+            <span className="inline-block px-3.5 py-1 rounded-full bg-[rgba(168,50,72,0.08)] text-(--brand-primary) text-xs font-semibold tracking-[0.16em] uppercase mb-3">
               Huzur Bahçesi
             </span>
-            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-4 sm:mb-6">
+            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-foreground mb-4 sm:mb-6">
               {t.about.title}
             </h2>
             <div className="space-y-4 text-base sm:text-lg text-foreground/80 leading-relaxed">

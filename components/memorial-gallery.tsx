@@ -3,7 +3,8 @@
 import { motion, useReducedMotion } from "framer-motion"
 import { useInView } from "framer-motion"
 import { useRef, useState, useMemo } from "react"
-import { Flame as Candle } from "lucide-react"
+import { Flame as Candle, ChevronDown } from "lucide-react"
+import { Button } from "@/components/ui/button"
 import { useLanguage } from "@/lib/language-context"
 import { Memorial } from "@/lib/api"
 
@@ -12,6 +13,7 @@ export function MemorialGallery({ memorials = [] }: { memorials?: Memorial[] }) 
   const isInView = useInView(ref, { once: true, margin: "-80px" })
   const shouldReduceMotion = useReducedMotion()
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
+  const [showAll, setShowAll] = useState(false)
   const { t } = useLanguage()
 
   // Sadece aynı görsel setinin tekrar etmesini engelleyen tekilleştirme
@@ -24,6 +26,9 @@ export function MemorialGallery({ memorials = [] }: { memorials?: Memorial[] }) 
       return true
     })
   }, [memorials])
+
+  const INITIAL_COUNT = 6
+  const visibleMemorials = showAll ? uniqueMemorials : uniqueMemorials.slice(0, INITIAL_COUNT)
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -41,15 +46,15 @@ export function MemorialGallery({ memorials = [] }: { memorials?: Memorial[] }) 
       ? { opacity: 1 }
       : {
           opacity: 0,
-          y: 35,
-          clipPath: "inset(12% 0% 0% 0% round 1rem)",
+          y: 16,
+          clipPath: "inset(4% 0% 0% 0% round 1rem)",
         },
     visible: {
       opacity: 1,
       y: 0,
       clipPath: "inset(0% 0% 0% 0% round 1rem)",
       transition: {
-        duration: shouldReduceMotion ? 0 : 0.6,
+        duration: shouldReduceMotion ? 0 : 0.5,
         ease: [0.22, 1, 0.36, 1],
       },
     },
@@ -64,7 +69,7 @@ export function MemorialGallery({ memorials = [] }: { memorials?: Memorial[] }) 
           transition={{ duration: shouldReduceMotion ? 0 : 0.5 }}
           className="text-center mb-12 md:mb-16"
         >
-          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-3 sm:mb-4 px-2">
+          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-foreground mb-3 sm:mb-4 px-2">
             {t.gallery.title}
           </h2>
           <p className="text-base sm:text-lg md:text-xl text-foreground/70 max-w-2xl mx-auto px-4">
@@ -78,11 +83,11 @@ export function MemorialGallery({ memorials = [] }: { memorials?: Memorial[] }) 
           animate={isInView ? "visible" : shouldReduceMotion ? "visible" : "hidden"}
           className="grid grid-cols-2 md:grid-cols-3 gap-3.5 sm:gap-5 md:gap-6 px-2 sm:px-4 max-w-6xl mx-auto"
         >
-          {uniqueMemorials.map((memorial, index) => (
+          {visibleMemorials.map((memorial, index) => (
             <motion.div
               key={memorial.id || memorial.name || `memorial-${index}`}
               variants={cardVariants}
-              className="relative group cursor-pointer overflow-hidden rounded-2xl shadow-lg border border-border/40 aspect-square"
+              className="relative group cursor-pointer overflow-hidden rounded-2xl border border-border bg-card aspect-square"
               onMouseEnter={() => setHoveredIndex(index)}
               onMouseLeave={() => setHoveredIndex(null)}
             >
@@ -109,6 +114,21 @@ export function MemorialGallery({ memorials = [] }: { memorials?: Memorial[] }) 
             </motion.div>
           ))}
         </motion.div>
+
+        {uniqueMemorials.length > INITIAL_COUNT && (
+          <div className="mt-10 text-center">
+            <Button
+              variant="outline"
+              size="lg"
+              onClick={() => setShowAll((v) => !v)}
+              aria-expanded={showAll}
+              className="px-8"
+            >
+              {showAll ? t.gallery.showLess : `${t.gallery.showAll} (${uniqueMemorials.length})`}
+              <ChevronDown className={`h-4 w-4 transition-transform ${showAll ? "rotate-180" : ""}`} />
+            </Button>
+          </div>
+        )}
       </div>
     </section>
   )

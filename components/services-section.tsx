@@ -70,10 +70,10 @@ export function ServicesSection() {
           transition={{ duration: shouldReduceMotion ? 0 : 0.5 }}
           className="text-center mb-8 sm:mb-12 md:mb-16"
         >
-          <span className="inline-block px-3.5 py-1 rounded-full bg-[rgba(249,54,68,0.1)] text-[--brand-primary] text-xs sm:text-sm font-semibold tracking-wider uppercase mb-3">
+          <span className="inline-block px-3.5 py-1 rounded-full bg-[rgba(168,50,72,0.08)] text-(--brand-primary) text-xs font-semibold tracking-[0.16em] uppercase mb-3">
             Hizmetlerimiz
           </span>
-          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-3 sm:mb-4 px-2">
+          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-foreground mb-3 sm:mb-4 px-2">
             {t.services.title}
           </h2>
           <p className="text-base sm:text-lg md:text-xl text-foreground/70 max-w-2xl mx-auto px-4">
@@ -94,10 +94,10 @@ export function ServicesSection() {
               whileHover={shouldReduceMotion ? undefined : { y: -6, transition: { duration: 0.25 } }}
               className="flex"
             >
-              <Card className="w-full flex flex-col justify-between border border-[--brand-gray] dark:border-border rounded-[1.5rem] bg-card hover:shadow-xl transition-all duration-300 overflow-hidden">
+              <Card className="w-full flex flex-col justify-between border border-(--brand-gray) dark:border-border rounded-2xl bg-card shadow-none hover:shadow-[var(--shadow-md)] hover:border-(--brand-primary)/40 transition-all duration-300 overflow-hidden">
                 <CardHeader className="p-6">
-                  <div className="w-14 h-14 rounded-2xl bg-[rgba(249,54,68,0.1)] flex items-center justify-center mb-4">
-                    <service.icon className="w-7 h-7 text-[--brand-primary]" />
+                  <div className="w-14 h-14 rounded-2xl bg-[rgba(168,50,72,0.1)] flex items-center justify-center mb-4">
+                    <service.icon className="w-7 h-7 text-(--brand-primary)" />
                   </div>
                   <CardTitle className="font-serif text-xl sm:text-2xl text-foreground mb-2">
                     {service.title}
@@ -107,7 +107,7 @@ export function ServicesSection() {
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="px-6 pb-6 pt-0">
-                  <div className="h-1 w-10 bg-[--brand-primary]/20 rounded-full" />
+                  <div className="h-1 w-10 bg-(--brand-primary)/20 rounded-full" />
                 </CardContent>
               </Card>
             </motion.div>

@@ -40,7 +40,7 @@ export function TestimonialsSection() {
           transition={{ duration: 0.8 }}
           className="text-center mb-8 sm:mb-12 md:mb-16"
         >
-          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-3 sm:mb-4 px-2">{t.testimonials.title}</h2>
+          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-foreground mb-3 sm:mb-4 px-2">{t.testimonials.title}</h2>
           <p className="text-base sm:text-lg md:text-xl text-foreground/70 max-w-2xl mx-auto px-4">{t.testimonials.subtitle}</p>
         </motion.div>
 
@@ -86,7 +86,7 @@ export function TestimonialsSection() {
               variant="outline"
               size="icon"
               onClick={prev}
-              className="rounded-full w-10 h-10 sm:w-12 sm:h-12 border-2 border-[--brand-primary] text-[--brand-primary] hover:bg-[--brand-primary] hover:text-white bg-transparent"
+              className="rounded-full w-10 h-10 sm:w-12 sm:h-12 border-2 border-(--brand-primary) text-(--brand-primary) hover:bg-(--brand-primary) hover:text-white bg-transparent"
             >
               <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
             </Button>
@@ -94,7 +94,7 @@ export function TestimonialsSection() {
               variant="outline"
               size="icon"
               onClick={next}
-              className="rounded-full w-10 h-10 sm:w-12 sm:h-12 border-2 border-[--brand-primary] text-[--brand-primary] hover:bg-[--brand-primary] hover:text-white bg-transparent"
+              className="rounded-full w-10 h-10 sm:w-12 sm:h-12 border-2 border-(--brand-primary) text-(--brand-primary) hover:bg-(--brand-primary) hover:text-white bg-transparent"
             >
               <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
             </Button>
@@ -106,7 +106,7 @@ export function TestimonialsSection() {
                 key={index}
                 onClick={() => setCurrentIndex(index)}
                 className={`w-2 h-2 rounded-full transition-all duration-300 ${
-                  index === currentIndex ? "bg-[--brand-primary] w-8" : "bg-[rgba(249,54,68,0.3)]"
+                  index === currentIndex ? "bg-(--brand-primary) w-8" : "bg-[rgba(168,50,72,0.3)]"
                 }`}
               />
             ))}

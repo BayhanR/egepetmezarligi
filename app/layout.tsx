@@ -8,13 +8,13 @@ import { ThemeProvider } from "@/components/theme-provider"
 import "./globals.css"
 
 const lora = Lora({
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
   variable: "--font-lora",
   display: "swap",
 })
 
 const nunitoSans = Nunito_Sans({
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
   variable: "--font-nunito",
   display: "swap",
 })

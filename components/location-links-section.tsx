@@ -5,7 +5,6 @@ import { useInView } from "framer-motion"
 import { useRef } from "react"
 import Link from "next/link"
 import { locations } from "@/lib/locations"
-import { Card, CardContent } from "@/components/ui/card"
 import { MapPin, ArrowRight, Truck } from "lucide-react"
 
 export function LocationLinksSection() {
@@ -31,13 +30,11 @@ export function LocationLinksSection() {
       ? { opacity: 1 }
       : {
           opacity: 0,
-          y: 25,
-          clipPath: "inset(15% 0% 0% 0% round 1rem)",
+          y: 8,
         },
     visible: {
       opacity: 1,
       y: 0,
-      clipPath: "inset(0% 0% 0% 0% round 1rem)",
       transition: {
         duration: shouldReduceMotion ? 0 : 0.5,
         ease: [0.22, 1, 0.36, 1],
@@ -46,7 +43,7 @@ export function LocationLinksSection() {
   }
 
   return (
-    <section ref={ref} className="py-12 sm:py-16 md:py-20 bg-muted/30 dark:bg-transparent">
+    <section ref={ref} className="py-16 md:py-24 bg-muted/40 dark:bg-transparent">
       <div className="container mx-auto px-4 sm:px-6">
         <motion.div
           initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 16 }}
@@ -54,10 +51,10 @@ export function LocationLinksSection() {
           transition={{ duration: shouldReduceMotion ? 0 : 0.5 }}
           className="text-center mb-8 sm:mb-12"
         >
-          <span className="inline-block px-3.5 py-1 rounded-full bg-[rgba(249,54,68,0.1)] text-[--brand-primary] text-xs sm:text-sm font-semibold tracking-wider uppercase mb-3">
+          <span className="inline-block px-3.5 py-1 rounded-full bg-[rgba(168,50,72,0.08)] text-(--brand-primary) text-xs font-semibold tracking-[0.16em] uppercase mb-3">
             Hizmet Ağımız
           </span>
-          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-3 sm:mb-4 px-2">
+          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-foreground mb-3 sm:mb-4 px-2">
             Hizmet Verdiğimiz Bölgeler
           </h2>
           <p className="text-base sm:text-lg md:text-xl text-foreground/70 max-w-2xl mx-auto px-4">
@@ -69,22 +66,17 @@ export function LocationLinksSection() {
           variants={containerVariants}
           initial="hidden"
           animate={isInView ? "visible" : shouldReduceMotion ? "visible" : "hidden"}
-          className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-5 max-w-6xl mx-auto"
+          className="flex flex-wrap justify-center gap-2.5 sm:gap-3 max-w-5xl mx-auto"
         >
           {featuredLocations.map((location) => (
             <motion.div key={location.slug} variants={cardVariants}>
-              <Link href={`/${location.slug}`} className="group block h-full">
-                <Card className="h-full border rounded-2xl shadow-sm bg-card hover:shadow-md hover:border-[--brand-primary] transition-all duration-300">
-                  <CardContent className="p-4 text-center flex flex-col items-center justify-center h-full">
-                    <div className="w-10 h-10 rounded-xl bg-[rgba(249,54,68,0.1)] flex items-center justify-center mb-2.5 group-hover:bg-[rgba(249,54,68,0.2)] transition-colors">
-                      <MapPin className="w-5 h-5 text-[--brand-primary]" />
-                    </div>
-                    <h3 className="font-serif text-base sm:text-lg font-bold mb-1 group-hover:text-[--brand-primary] transition-colors">
-                      {location.name}
-                    </h3>
-                    <p className="text-xs text-muted-foreground">{location.distance} ({location.duration})</p>
-                  </CardContent>
-                </Card>
+              <Link
+                href={`/${location.slug}`}
+                className="group inline-flex items-center gap-2 rounded-full border border-border bg-card pl-3 pr-4 py-2 text-sm transition-colors hover:border-(--brand-primary) hover:bg-[rgba(168,50,72,0.05)]"
+              >
+                <MapPin className="w-4 h-4 text-(--brand-primary)" aria-hidden="true" />
+                <span className="font-semibold text-foreground">{location.name}</span>
+                <span className="text-xs text-muted-foreground">{location.duration}</span>
               </Link>
             </motion.div>
           ))}
@@ -95,10 +87,10 @@ export function LocationLinksSection() {
           initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 25 }}
           animate={isInView ? { opacity: 1, y: 0 } : shouldReduceMotion ? { opacity: 1 } : {}}
           transition={{ duration: shouldReduceMotion ? 0 : 0.6, delay: shouldReduceMotion ? 0 : 0.35 }}
-          className="mt-8 sm:mt-10 max-w-4xl mx-auto p-4 sm:p-5 rounded-2xl border border-border bg-card shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left"
+          className="mt-8 sm:mt-10 max-w-4xl mx-auto p-4 sm:p-5 rounded-2xl border border-border bg-card flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left"
         >
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[rgba(249,54,68,0.1)] flex items-center justify-center text-[--brand-primary] flex-shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-[rgba(168,50,72,0.1)] flex items-center justify-center text-(--brand-primary) flex-shrink-0">
               <Truck className="w-5 h-5" />
             </div>
             <div>
@@ -112,7 +104,7 @@ export function LocationLinksSection() {
           </div>
           <Link
             href="/genis-bolge-hizmeti"
-            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[--brand-primary] hover:text-[--brand-primary-hover] whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-(--brand-primary) hover:text-(--brand-primary-hover) whitespace-nowrap"
           >
             Detayları İnceleyin <ArrowRight className="w-4 h-4" />
           </Link>
